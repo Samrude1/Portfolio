@@ -1,5 +1,5 @@
 name: Keep AI Projects Awake
-# Last updated: 2026-04-29
+# Last updated: 2026-11-26
 
 on:
   schedule:
@@ -28,7 +28,7 @@ jobs:
             "https://samrude1-careerbot.hf.space"
             # Portfolio & AWS Showcase
             "https://ai-bot-backend-dx68.onrender.com/health"
-            "https://d6x3ucjiv33it.cloudfront.net/"
+            "https://d15k7n9dhqyy0d.cloudfront.net/"
           )
           
           for url in "${urls[@]}"; do
