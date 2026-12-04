@@ -1,9 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowRight, Github } from "lucide-react";
+import { ArrowUpRight, Github } from "lucide-react";
 
 export type ProjectStatus = "Live" | "In Development" | string;
 
@@ -12,7 +11,7 @@ export interface ProjectItem {
     status: ProjectStatus;
     description: string;
     tags: string[];
-    link: string;
+    link?: string;
     cta: string;
     image: string;
     linkDescription: string;
@@ -24,8 +23,17 @@ interface ProjectCardProps {
     index: number;
 }
 
+const ACTION_BUTTON_BASE_CLASS =
+    "flex-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl text-[13px] font-semibold whitespace-nowrap transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2";
+
+const PRIMARY_BUTTON_CLASS = `${ACTION_BUTTON_BASE_CLASS} group/primary bg-primary text-white border border-primary hover:brightness-110 hover:border-accent shadow-sm hover:shadow-md hover:shadow-primary/20`;
+
+const SECONDARY_BUTTON_CLASS = `${ACTION_BUTTON_BASE_CLASS} group/secondary bg-background text-foreground border border-foreground/20 hover:border-primary hover:text-primary hover:bg-surface-hover shadow-xs hover:shadow-sm`;
+
 export default function ProjectCard({ project, index }: ProjectCardProps) {
     const isLive = project.status === "Live";
+    const hasLiveDemo = Boolean(project.link && project.link !== project.github);
+    const repoUrl = project.github || (!hasLiveDemo ? project.link : undefined);
 
     return (
         <motion.div
@@ -33,26 +41,16 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: index * 0.1 }}
             viewport={{ once: true }}
+            className="h-full"
         >
             <div
-                className={`group relative p-4 rounded-2xl border transition-all duration-300 flex flex-col h-full hover:shadow-lg hover:border-primary/50 ${
-                    project.link ? "cursor-pointer" : "cursor-default opacity-80"
-                }`}
+                className="group relative p-4 rounded-2xl border transition-all duration-300 flex flex-col h-full hover:shadow-lg hover:border-primary/50"
                 style={{
                     backgroundColor: "var(--surface)",
                     borderColor: "var(--border)",
                 }}
             >
-                {project.link && (
-                    <Link
-                        href={project.link}
-                        target="_blank"
-                        className="absolute inset-0 z-0 rounded-2xl"
-                        aria-label={`View ${project.title}`}
-                    />
-                )}
-
-                <div className="relative z-10 flex flex-col h-full pointer-events-none">
+                <div className="relative z-10 flex flex-col h-full">
                     {/* Thumbnail */}
                     <div className="relative w-full aspect-video mb-4 rounded-xl overflow-hidden">
                         <Image
@@ -63,23 +61,6 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
                             className="object-cover transition-transform duration-500 group-hover:scale-105"
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
-
-                        {project.github && (
-                            <div className="absolute top-3 left-3 z-20">
-                                <a
-                                    href={project.github}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="pointer-events-auto flex items-center justify-center w-8 h-8 rounded-full border border-white/60 bg-black/60 backdrop-blur-md hover:bg-primary hover:border-primary hover:scale-110 transition-all duration-300 group/repo shadow-lg"
-                                    aria-label="View Source Code"
-                                >
-                                    <Github
-                                        size={16}
-                                        className="text-white/80 group-hover/repo:text-white group-hover/repo:scale-110 transition-all"
-                                    />
-                                </a>
-                            </div>
-                        )}
 
                         {/* Status Badge */}
                         <div className="absolute top-3 right-3 z-10">
@@ -131,30 +112,62 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
                         ))}
                     </div>
 
-                    {/* CTA Button with link description */}
-                    <div className="mt-auto pt-3 border-t" style={{ borderColor: "var(--border)" }}>
+                    {/* Bottom Action Buttons */}
+                    {(hasLiveDemo || repoUrl) && (
                         <div
-                            className={`flex items-center justify-between text-sm font-medium transition-all ${
-                                project.link ? "opacity-80 group-hover:opacity-100" : "opacity-40"
-                            }`}
+                            className="mt-auto pt-4 border-t flex flex-wrap items-center gap-2.5"
+                            style={{ borderColor: "var(--border)" }}
                         >
-                            <div
-                                className="flex items-center gap-2"
-                                style={{ color: project.link ? "var(--primary)" : "var(--foreground)" }}
-                            >
-                                <span>{project.cta}</span>
-                                {project.link && (
-                                    <ArrowRight
-                                        size={16}
-                                        className="transition-transform group-hover:translate-x-1"
+                            {hasLiveDemo && project.link && (
+                                <a
+                                    href={project.link}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    title={`${project.cta} — ${project.linkDescription}`}
+                                    aria-label={`${project.cta} (${project.linkDescription}, opens in new tab)`}
+                                    className={PRIMARY_BUTTON_CLASS}
+                                >
+                                    <span>{project.cta}</span>
+                                    <ArrowUpRight
+                                        size={15}
+                                        strokeWidth={2.25}
+                                        className="shrink-0 transition-transform duration-200 group-hover/primary:translate-x-0.5 group-hover/primary:-translate-y-0.5"
+                                        aria-hidden="true"
                                     />
-                                )}
-                            </div>
-                            <span className="text-xs opacity-50" style={{ color: "var(--foreground)" }}>
-                                {project.linkDescription}
-                            </span>
+                                </a>
+                            )}
+
+                            {repoUrl && (
+                                <a
+                                    href={repoUrl}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    title={`View ${project.title} GitHub repository & architecture docs`}
+                                    aria-label={
+                                        hasLiveDemo
+                                            ? `View ${project.title} source code and architecture documentation on GitHub (opens in new tab)`
+                                            : `View ${project.title} repository and documentation on GitHub (opens in new tab)`
+                                    }
+                                    className={hasLiveDemo ? SECONDARY_BUTTON_CLASS : PRIMARY_BUTTON_CLASS}
+                                >
+                                    <Github size={15} className="shrink-0" aria-hidden="true" />
+                                    <span>
+                                        {hasLiveDemo ? "Source & Docs" : project.cta || "View Repo & Docs"}
+                                    </span>
+                                    <ArrowUpRight
+                                        size={15}
+                                        strokeWidth={2.25}
+                                        className={
+                                            hasLiveDemo
+                                                ? "shrink-0 transition-transform duration-200 group-hover/secondary:translate-x-0.5 group-hover/secondary:-translate-y-0.5"
+                                                : "shrink-0 transition-transform duration-200 group-hover/primary:translate-x-0.5 group-hover/primary:-translate-y-0.5"
+                                        }
+                                        aria-hidden="true"
+                                    />
+                                </a>
+                            )}
                         </div>
-                    </div>
+                    )}
                 </div>
             </div>
         </motion.div>

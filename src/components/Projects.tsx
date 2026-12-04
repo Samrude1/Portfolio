@@ -34,7 +34,7 @@ const projects: ProjectItem[] = [
         description: "Autonomous production-grade AI representation of Sami Rautanen. Built on AWS Serverless architecture with FastAPI and Amazon Nova models. Features Terraform IaC, CI/CD automation, and S3-based conversation memory.",
         tags: ["AWS Lambda", "Terraform", "Amazon Nova", "FastAPI"],
         link: "https://d15k7n9dhqyy0d.cloudfront.net/",
-        cta: "Talk to Digital Twin",
+        cta: "Launch Digital Twin",
         image: "/projects/ai-assistant-v2.jpg",
         linkDescription: "Live AWS Deployment",
         github: "https://github.com/Samrude1/Digital-Twin-AWS"
@@ -44,8 +44,7 @@ const projects: ProjectItem[] = [
         status: "Open Source",
         description: "Studio-grade cognitive development environment and deterministic governance template for autonomous AI agents. Features 17 specialized skills, zero context-rot state persistence, and automated quality gates.",
         tags: ["Agentic Dev", "TypeScript", "Python", "CI/CD", "OWASP"],
-        link: "https://github.com/Samrude1/agentic-fullstack-template",
-        cta: "View Repository",
+        cta: "View Repo & Docs",
         image: "/projects/agentic-template-v1.jpg",
         linkDescription: "GitHub Template",
         github: "https://github.com/Samrude1/agentic-fullstack-template"
@@ -55,8 +54,7 @@ const projects: ProjectItem[] = [
         status: "Open Source",
         description: "AI-powered fullstack architecture visualizer and code generation engine. Transforms requirements into interactive 4-tier React Flow system diagrams, Prisma schemas, Next.js API handlers, and React 19 UI components.",
         tags: ["Next.js 16", "React Flow", "Vercel AI SDK", "Prisma", "TypeScript"],
-        link: "https://github.com/Samrude1/Agentic-Architect",
-        cta: "View Repository",
+        cta: "View Repo & Docs",
         image: "/projects/agentic-architect-v1.jpg",
         linkDescription: "GitHub Repository",
         github: "https://github.com/Samrude1/Agentic-Architect"
@@ -67,7 +65,7 @@ const projects: ProjectItem[] = [
         description: "Full-stack multi-agent platform: Sales team drafts and sends real emails via Resend, Deep Research team delivers cited executive reports, and Meeting Prep generates strategic briefings. React frontend on Vercel, FastAPI backend on Hugging Face.",
         tags: ["React", "OpenAI SDK", "Claude 3.5 Sonnet", "GPT-4o", "FastAPI"],
         link: "https://agent-squad-sigma.vercel.app/?access=portfolio_access",
-        cta: "Launch Platform",
+        cta: "Launch AgentSquad",
         image: "/projects/agentsquad-v2.jpg",
         linkDescription: "Live on Vercel",
         github: "https://github.com/Samrude1/Agentsquad"
@@ -80,8 +78,7 @@ const projects: ProjectItem[] = [
         link: "https://sr3design.itch.io/",
         cta: "Play Games",
         image: "/projects/games-v2.jpg",
-        linkDescription: "Play on Steam / Web",
-        github: ""
+        linkDescription: "Play on Steam / Web"
     }
 ];
 
