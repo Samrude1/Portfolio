@@ -19,7 +19,7 @@ export default function Contact() {
                     className="tracking-widest text-sm font-medium mb-4 block"
                     style={{ color: 'var(--primary)' }}
                 >
-                    SEEKING AI ENGINEER ROLES • 2026
+                    AI ENGINEERING & ARCHITECTURE • 2026
                 </span>
                 <h2
                     className="text-4xl md:text-6xl font-light mb-8"
@@ -31,7 +31,7 @@ export default function Contact() {
                     className="text-xl mb-12 max-w-2xl mx-auto opacity-80"
                     style={{ color: 'var(--foreground)' }}
                 >
-                    I am currently open to discussing roles in Technical Architecture, AI Integration, and Full-Stack Development.
+                    Focused on Technical Architecture, AI Integration, and Full-Stack Development. Always happy to connect, exchange ideas, and talk about intelligent systems.
                 </p>
 
                 <div className="flex flex-col sm:flex-row gap-6 justify-center items-center flex-wrap">
