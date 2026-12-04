@@ -55,7 +55,7 @@ graph TD
 While my focus is on Enterprise AI, I have a deep history in systems thinking and logic through gaming:
 
 - ♟️ **Yes Man Chess AI**: Stockfish-powered retro chess with personality-driven commentary and authentic CRT effects.
-- 🎮 **[Indie Game Portfolio](https://sr3design.itch.io/)**: 10 published titles on Itch.io (Unity, C#, JS) exploring game AI, UI/UX, and complex logic patterns.
+- 🎮 **[Indie Game Portfolio](https://sr3design.itch.io/)**: 11 published titles on Itch.io (Unity, C#, JS) exploring game AI, UI/UX, and complex logic patterns.
 - 🃏 **Poker Analytics Engine**: Game simulation and probability visualization tool for decision analysis.
 
 ---
