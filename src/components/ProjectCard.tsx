@@ -24,7 +24,7 @@ interface ProjectCardProps {
 }
 
 const ACTION_BUTTON_BASE_CLASS =
-    "flex-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl text-[13px] font-semibold whitespace-nowrap transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2";
+    "flex-1 min-w-0 inline-flex items-center justify-center gap-1 px-2.5 py-2.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2";
 
 const PRIMARY_BUTTON_CLASS = `${ACTION_BUTTON_BASE_CLASS} group/primary bg-primary text-white border border-primary hover:brightness-110 hover:border-accent shadow-sm hover:shadow-md hover:shadow-primary/20`;
 
@@ -115,7 +115,7 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
                     {/* Bottom Action Buttons */}
                     {(hasLiveDemo || repoUrl) && (
                         <div
-                            className="mt-auto pt-4 border-t flex flex-wrap items-center gap-2.5"
+                            className="mt-auto pt-4 border-t flex items-center gap-2"
                             style={{ borderColor: "var(--border)" }}
                         >
                             {hasLiveDemo && project.link && (
@@ -127,9 +127,9 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
                                     aria-label={`${project.cta} (${project.linkDescription}, opens in new tab)`}
                                     className={PRIMARY_BUTTON_CLASS}
                                 >
-                                    <span>{project.cta}</span>
+                                    <span className="truncate">{project.cta}</span>
                                     <ArrowUpRight
-                                        size={15}
+                                        size={14}
                                         strokeWidth={2.25}
                                         className="shrink-0 transition-transform duration-200 group-hover/primary:translate-x-0.5 group-hover/primary:-translate-y-0.5"
                                         aria-hidden="true"
@@ -150,12 +150,12 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
                                     }
                                     className={hasLiveDemo ? SECONDARY_BUTTON_CLASS : PRIMARY_BUTTON_CLASS}
                                 >
-                                    <Github size={15} className="shrink-0" aria-hidden="true" />
-                                    <span>
+                                    <Github size={14} className="shrink-0" aria-hidden="true" />
+                                    <span className="truncate">
                                         {hasLiveDemo ? "Source & Docs" : project.cta || "View Repo & Docs"}
                                     </span>
                                     <ArrowUpRight
-                                        size={15}
+                                        size={14}
                                         strokeWidth={2.25}
                                         className={
                                             hasLiveDemo
