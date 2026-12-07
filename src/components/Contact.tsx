@@ -72,9 +72,10 @@ export default function Contact() {
                         <Mail size={20} />
                         Send an Email
                     </Link>
-                    <Link
+                    <a
                         href="/cv-sami-rautanen.html"
                         target="_blank"
+                        rel="noopener noreferrer"
                         className="px-8 py-4 border font-medium rounded-full transition-all hover:scale-105 active:scale-95 hover:bg-white/5 flex items-center gap-2"
                         style={{
                             backgroundColor: 'var(--surface)',
@@ -84,7 +85,7 @@ export default function Contact() {
                     >
                         <FileDown size={20} />
                         View CV
-                    </Link>
+                    </a>
                 </div>
 
                 <motion.div

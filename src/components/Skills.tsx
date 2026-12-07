@@ -90,14 +90,14 @@ export default function Skills() {
                                 {skillGroup.items.map(item => (
                                     <li
                                         key={item}
-                                        className="text-lg flex items-center gap-2 opacity-90"
+                                        className="text-lg flex items-start gap-2 opacity-90"
                                         style={{ color: 'var(--foreground)' }}
                                     >
                                         <span
-                                            className="w-1 h-1 rounded-full"
+                                            className="w-1 h-1 rounded-full shrink-0 mt-3"
                                             style={{ backgroundColor: 'var(--secondary)' }}
                                         />
-                                        {item}
+                                        <span>{item}</span>
                                     </li>
                                 ))}
                             </ul>

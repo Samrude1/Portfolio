@@ -78,7 +78,7 @@ const projects: ProjectItem[] = [
         link: "https://sr3design.itch.io/",
         cta: "Play Games",
         image: "/projects/games-v2.jpg",
-        linkDescription: "Play on Steam / Web"
+        linkDescription: "Play on Itch.io / Web"
     }
 ];
 
